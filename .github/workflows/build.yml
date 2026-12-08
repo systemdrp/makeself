@@ -32,7 +32,7 @@ jobs:
       if: matrix.container == 'ubuntu:latest'
       run: |
         apt update
-        apt -y install git make pbzip2 binutils bzip2 zstd gnupg openssl
+        apt -y install git make pbzip2 binutils bzip2 zstd gnupg openssl zopfli
         
     - name: Install RockyLinux packages
       if: matrix.container == 'rockylinux:9'
@@ -42,21 +42,21 @@ jobs:
         
     - name: Install Alpine packages
       if: matrix.container == 'alpine:latest'
-      run: apk add --no-cache bash git make libarchive-tools gnupg coreutils binutils bzip2 zstd openssl
+      run: apk add --no-cache bash git make libarchive-tools gnupg coreutils binutils bzip2 zstd openssl zopfli
 
     - name: Install macOS packages
       if: runner.os == 'macOS'
       run: brew install pbzip2 coreutils
 
     - name: Checkout Makeself
-      uses: actions/checkout@v4
+      uses: actions/checkout@v6
       with:
         submodules: 'true'
 
     - name: Build release
       run: make
 
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v7
       with:
         name: build-${{ matrix.artifact }}
         path: release
@@ -69,8 +69,8 @@ jobs:
     runs-on: ubuntu-latest
     name: Test Makeself on FreeBSD
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v5
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
       - name: Test on FreeBSD
         uses: vmactions/freebsd-vm@v1
         with:
@@ -85,8 +85,8 @@ jobs:
     runs-on: ubuntu-latest
     name: Test Makeself on OpenBSD
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v5
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
       - name: Test on OpenBSD
         uses: vmactions/openbsd-vm@v1
         with:
@@ -98,11 +98,11 @@ jobs:
 
   test-netbsd:
     needs: test
-    runs-on: ubicloud-standard-2-arm
+    runs-on: ubicloud-standard-2
     name: Test Makeself on NetBSD
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v5
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
       - name: Test on NetBSD
         uses: vmactions/netbsd-vm@v1
         with:
@@ -117,8 +117,8 @@ jobs:
     runs-on: ubuntu-latest
     name: Test Makeself on Solaris
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v5
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
       - name: Test on Solaris
         uses: vmactions/solaris-vm@v1
         with:
@@ -134,8 +134,8 @@ jobs:
     runs-on: ubuntu-latest
     container: alpine:latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v5
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
       - name: Test on Alpine
         run: sh ./test/run-makeself.sh
 
@@ -147,8 +147,8 @@ jobs:
       IMAGE_NAME: mcr.microsoft.com/windows/nanoserver:ltsc2022-amd64
 
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v5
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
 
       - name: pull windows container ${{ env.IMAGE_NAME }}
         shell: cmd
@@ -169,7 +169,7 @@ jobs:
 
     steps:
     - name: Checkout Makeself
-      uses: actions/checkout@v5
+      uses: actions/checkout@v6
     - name: Run ShellCheck
       uses: megastep/shell-linter@develop
       with:
