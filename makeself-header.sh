@@ -75,7 +75,7 @@ MS_PrintLicense()
   fi
   if test x"\$licensetxt" != x; then
     $LICENSE_BLANK
-    PAGER_CMD=\${PAGER%% *}
+    PAGER_CMD=${PAGER%%[[:space:]]*}
     PAGER_PATH=\`exec <&- 2>&-; which \$PAGER_CMD || command -v \$PAGER_CMD || type \$PAGER_CMD\`
     if test -x "\$PAGER_PATH" && test x"\$accept" != xy; then
       if ! echo "\$licensetxt" | \$PAGER \$PAGER_OPTS; then
